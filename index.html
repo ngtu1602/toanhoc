@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán Kết Nối Tri Thức (C1 - C2)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+      min-height: 100vh;
+      padding: 20px 14px 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    header {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .brand span {
+      color: #f472b6;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .stat-pill b {
+      color: #facc15;
+    }
+
+    /* Khu vực chọn Cấp - Lớp - Bài */
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .level-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .level-btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .level-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .grade-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grade-btn {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .grade-btn.active {
+      background: #7c3aed;
+      border-color: #a78bfa;
+      color: #ffffff;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+
+    .lesson-btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .lesson-btn.active {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    /* Kiến thức trọng tâm */
+    .theory-box {
+      background: #172033;
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theory-text h2 {
+      font-size: 16px;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+
+    .theory-text p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .btn-regen {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: none;
+      background: #f59e0b;
+      color: #1e1b4b;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Chuyển tab Trắc nghiệm / Tự luận */
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #0f766e;
+      border-color: #2dd4bf;
+      color: #ffffff;
+    }
+
+    /* Thẻ câu hỏi */
+    .q-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .q-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-btn {
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #38bdf8;
+    }
+
+    .opt-btn.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .essay-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .essay-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1.5px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .btn-action {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .btn-hint {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .feedback {
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid #22c55e;
+      color: #86efac;
+    }
+
+    .feedback.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
+
+    .feedback.tip {
+      display: block;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid #eab308;
+      color: #fde047;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">Toán <span>Kết Nối Tri Thức</span> (C1 – C2)</div>
+      <div class="stats">
+        <div class="stat-pill">Điểm bài này: <b id="lessonScore">0</b> / 900</div>
+        <div class="stat-pill">Hoàn thành: <b id="lessonDone">0</b> / 70</div>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div class="level-tabs">
+        <button class="level-btn active" id="btnC1" onclick="selectLevel('c1')">🎒 Cấp 1 (Lớp 1 – 5)</button>
+        <button class="level-btn" id="btnC2" onclick="selectLevel('c2')">📐 Cấp 2 (Lớp 6 – 9)</button>
+      </div>
+      <div class="grade-tabs" id="gradeTabs"></div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </div>
+
+    <div class="theory-box">
+      <div class="theory-text">
+        <h2 id="theoryTitle">Tên bài học</h2>
+        <p id="theoryDesc">Kiến thức trọng tâm</p>
+      </div>
+      <button class="btn-regen" onclick="buildNewSet()">🔄 Tạo đề mới (50 TN + 20 TL)</button>
+    </div>
+
+    <div class="mode-tabs">
+      <button class="mode-btn active" id="tabMcq" onclick="switchMode('mcq')">📝 Phần 1: Trắc nghiệm (50 câu × 10đ)</button>
+      <button class="mode-btn" id="tabEssay" onclick="switchMode('essay')">✍️ Phần 2: Tự luận (20 câu × 20đ)</button>
+    </div>
+
+    <div id="questionArea"></div>
+  </div>
+
+  <script>
+    // Tiện ích toán học
+   const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+const clean = (val) => String(val).trim().replace(/\s+/g, "").replace(",", ".").toLowerCase();
+
+const usedQuestions = new Set();
+    function frac(num, den) {
+      if (den < 0) { num = -num; den = -den; }
+      const g = gcd(num, den);
+      num /= g;
+      den /= g;
+      return den === 1 ? `${num}` : `${num}/${den}`;
+    }
+
+    function createMcq(prompt, ans, hint, sol, wrongList = []) {
+      const choices = new Set([String(ans)]);
+      for (const w of wrongList) {
+        if (choices.size < 4 && String(w) !== String(ans)) choices.add(String(w));
+      }
+      const numeric = Number(String(ans).replace(",", "."));
+      let tries = 0;
+      while (choices.size < 4 && tries < 50) {
+        tries++;
+        if (!Number.isNaN(numeric) && Number.isFinite(numeric)) {
+          const offset = rand(-5, 5) || rand(6, 11);
+          const candidate = Number.isInteger(numeric)
+            ? `${numeric + offset}`
+            : `${(numeric + offset * 0.5).toFixed(1)}`;
+          choices.add(candidate);
+        } else {
+          choices.add(`${ans} (${tries})`);
+        }
+      }
+      const options = Array.from(choices);
+      for (let i = options.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [options[i], options[j]] = [options[j], options[i]];
+      }
+      return { kind: "mcq", prompt, options, ans: String(ans), hint, sol };
+    }
+
+    function createEssay(prompt, ans, hint, sol) {
+      return { kind: "essay", prompt, ans: String(ans), hint, sol };
+    }
+
+    // Dữ liệu chương trình Toán Kết nối tri thức với cuộc sống (Lớp 1 - Lớp 9)
+    const DATA = {
+      c1: {
+       1: [
+{
+  name: "Bài 1: Các số 1, 2, 3",
+  theory: "Nhận biết, đọc và viết các số 1, 2, 3.",
+
+  mcq() {
+    const n = rand(1,3);
+    return createMcq(
+      `Số nào sau đây bằng ${n}?`,
+      n,
+      `Nhận dạng chữ số ${n}.`,
+      `Đáp án là ${n}.`
+    );
+  },
+
+  essay() {
+    const n = rand(1,3);
+    return createEssay(
+      `Viết số có ${n} chấm tròn.`,
+      n,
+      `Đếm số chấm.`,
+      `Có ${n} chấm nên viết số ${n}.`
+    );
+  }
+},
+
+{
+  name: "Bài 2: Các số 4, 5, 6",
+  theory: "Nhận biết và đếm các nhóm đồ vật tới 6.",
+
+  mcq() {
+    const n = rand(4,6);
+    return createMcq(
+      `Số liền trước của ${n} là?`,
+      n-1,
+      `Đếm lùi 1 đơn vị.`,
+      `${n}-1=${n-1}`
+    );
+  },
+
+  essay() {
+    const n = rand(4,6);
+    return createEssay(
+      `Số liền sau của ${n} là?`,
+      n+1,
+      `Cộng thêm 1.`,
+      `${n}+1=${n+1}`
+    );
+  }
+},
+
+{
+  name: "Bài 3: Các số 7, 8, 9",
+  theory: "Đọc, viết và so sánh các số đến 9.",
+
+  mcq() {
+    const a = rand(7,9);
+    const b = rand(1,6);
+
+    return createMcq(
+      `Số lớn hơn là? (${a} và ${b})`,
+      a,
+      `So sánh hai số.`,
+      `${a} > ${b}`
+    );
+  },
+
+  essay() {
+    const n = rand(7,9);
+
+    return createEssay(
+      `Viết số liền trước của ${n}.`,
+      n-1,
+      `Lùi lại 1 đơn vị.`,
+      `${n}-1=${n-1}`
+    );
+  }
+},
+
+{
+  name: "Bài 4: Số 0",
+  theory: "Số 0 biểu thị không có đối tượng nào.",
+
+  mcq() {
+    return createMcq(
+      "Số nào biểu thị không có đồ vật?",
+      0,
+      "Không có gì cả.",
+      "Đó là số 0."
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Một cái giỏ không có quả táo nào. Viết số thích hợp.",
+      0,
+      "Không có quả nào.",
+      "Đáp án: 0"
+    );
+  }
+},
+
+{
+  name: "Bài 5: So sánh các số",
+  theory: "So sánh hai số bằng dấu >, <, =.",
+
+  mcq() {
+    const a = rand(1,9);
+    const b = rand(1,9);
+
+    const ans = a>b?">":a<b?"<":"=";
+
+    return createMcq(
+      `${a} ? ${b}`,
+      ans,
+      "So sánh hai số.",
+      `${a} ${ans} ${b}`
+    );
+  },
+
+  essay() {
+    const a = rand(1,9);
+    const b = rand(1,9);
+
+    const ans = a>b?">":a<b?"<":"=";
+
+    return createEssay(
+      `Điền dấu: ${a} ... ${b}`,
+      ans,
+      "So sánh giá trị hai số.",
+      `${a} ${ans} ${b}`
+    );
+  }
+},
+
+{
+  name: "Bài 10: Phép cộng trong phạm vi 10",
+  theory: "Gộp hai nhóm để tìm tất cả.",
+
+  mcq() {
+    const a = rand(1,7);
+    const b = rand(1,10-a);
+
+    return createMcq(
+      `Tính: ${a}+${b}`,
+      a+b,
+      `Đếm thêm ${b}.`,
+      `${a}+${b}=${a+b}`
+    );
+  },
+
+  essay() {
+    const a = rand(1,7);
+    const b = rand(1,10-a);
+
+    return createEssay(
+      `Lan có ${a} bông hoa, Mai có ${b} bông hoa. Có tất cả bao nhiêu bông hoa?`,
+      a+b,
+      "Thực hiện phép cộng.",
+      `${a}+${b}=${a+b}`
+    );
+  }
+},
+
+{
+  name: "Bài 12: Phép trừ trong phạm vi 10",
+  theory: "Bớt đi một phần để tìm phần còn lại.",
+
+  mcq() {
+    const a = rand(4,10);
+    const b = rand(1,a-1);
+
+    return createMcq(
+      `Tính: ${a}-${b}`,
+      a-b,
+      "Đếm lùi.",
+      `${a}-${b}=${a-b}`
+    );
+  },
+
+  essay() {
+    const a = rand(4,10);
+    const b = rand(1,a-1);
+
+    return createEssay(
+      `Có ${a} quả cam, ăn ${b} quả. Còn lại bao nhiêu quả?`,
+      a-b,
+      "Lấy số ban đầu trừ đi.",
+      `${a}-${b}=${a-b}`
+    );
+  }
+},
+
+{
+  name: "Bài 15: Các số đến 20",
+  theory: "Nhận biết và đếm các số trong phạm vi 20.",
+
+  mcq() {
+    const n = rand(11,20);
+
+    return createMcq(
+      `Số liền sau của ${n} là?`,
+      n+1,
+      "Cộng thêm 1.",
+      `${n}+1=${n+1}`
+    );
+  },
+
+  essay() {
+    const n = rand(12,20);
+
+    return createEssay(
+      `Số liền trước của ${n} là?`,
+      n-1,
+      "Lùi lại 1 đơn vị.",
+      `${n}-1=${n-1}`
+    );
+  }
+}
+],        
+2: [
+{
+  name: "Bài 1: Ôn tập các số đến 100",
+  theory: "Đọc, viết và so sánh các số trong phạm vi 100.",
+
+  mcq() {
+    const a = rand(10,99);
+    const b = rand(10,99);
+
+    return createMcq(
+      `Số lớn hơn là? (${a} và ${b})`,
+      Math.max(a,b),
+      "So sánh hai số.",
+      `Số lớn hơn là ${Math.max(a,b)}`
+    );
+  },
+
+  essay() {
+    const n = rand(10,99);
+
+    return createEssay(
+      `Viết số liền sau của ${n}`,
+      n+1,
+      "Cộng 1.",
+      `${n}+1=${n+1}`
+    );
+  }
+},
+
+{
+  name: "Bài 2: Phép cộng trong phạm vi 100",
+  theory: "Cộng các số có hai chữ số.",
+
+  mcq() {
+    const a = rand(10,50);
+    const b = rand(10,50);
+
+    return createMcq(
+      `Tính ${a}+${b}`,
+      a+b,
+      "Cộng hai số.",
+      `${a}+${b}=${a+b}`
+    );
+  },
+
+  essay() {
+    const a = rand(20,60);
+    const b = rand(10,30);
+
+    return createEssay(
+      `Lan có ${a} quyển vở, mua thêm ${b} quyển. Có tất cả bao nhiêu quyển vở?`,
+      a+b,
+      "Dùng phép cộng.",
+      `${a}+${b}=${a+b}`
+    );
+  }
+},
+
+{
+  name: "Bài 3: Phép trừ trong phạm vi 100",
+  theory: "Trừ các số có hai chữ số.",
+
+  mcq() {
+    const a = rand(40,99);
+    const b = rand(10,a-1);
+
+    return createMcq(
+      `Tính ${a}-${b}`,
+      a-b,
+      "Thực hiện phép trừ.",
+      `${a}-${b}=${a-b}`
+    );
+  },
+
+  essay() {
+    const a = rand(50,99);
+    const b = rand(10,40);
+
+    return createEssay(
+      `Có ${a} viên bi, cho bạn ${b} viên. Còn lại bao nhiêu viên?`,
+      a-b,
+      "Lấy số ban đầu trừ đi.",
+      `${a}-${b}=${a-b}`
+    );
+  }
+},
+
+{
+  name: "Bài 4: Phép cộng qua 10",
+  theory: "Tách số để cộng cho tròn chục.",
+
+  mcq() {
+    const a = rand(6,9);
+    const b = rand(11-a,9);
+
+    return createMcq(
+      `Tính nhẩm ${a}+${b}`,
+      a+b,
+      "Gộp đủ 10 trước.",
+      `${a}+${b}=${a+b}`
+    );
+  },
+
+  essay() {
+    const a = rand(7,9);
+    const b = rand(11-a,8);
+
+    return createEssay(
+      `Điền số: ${a}+${b}=10+...`,
+      a+b-10,
+      "Tính tổng rồi trừ 10.",
+      `${a+b}=10+${a+b-10}`
+    );
+  }
+},
+
+{
+  name: "Bài 5: Bảng nhân 2",
+  theory: "Học thuộc bảng nhân 2.",
+
+  mcq() {
+    const n = rand(1,10);
+
+    return createMcq(
+      `2 × ${n} = ?`,
+      2*n,
+      "Nhân với 2.",
+      `2×${n}=${2*n}`
+    );
+  },
+
+  essay() {
+    const n = rand(1,10);
+
+    return createEssay(
+      `Tính 2 × ${n}`,
+      2*n,
+      "Nhân với 2.",
+      `2×${n}=${2*n}`
+    );
+  }
+},
+
+{
+  name: "Bài 6: Bảng chia 2",
+  theory: "Chia đều thành 2 phần bằng nhau.",
+
+  mcq() {
+    const n = rand(1,10);
+
+    return createMcq(
+      `${2*n} : 2 = ?`,
+      n,
+      "Lấy số chia cho 2.",
+      `${2*n}:2=${n}`
+    );
+  },
+
+  essay() {
+    const n = rand(1,10);
+
+    return createEssay(
+      `${2*n} chiếc bánh chia đều cho 2 bạn. Mỗi bạn được bao nhiêu chiếc?`,
+      n,
+      "Chia cho 2.",
+      `${2*n}:2=${n}`
+    );
+  }
+},
+
+{
+  name: "Bài 7: Hình tam giác",
+  theory: "Hình tam giác có 3 cạnh và 3 đỉnh.",
+
+  mcq() {
+    return createMcq(
+      "Hình tam giác có mấy cạnh?",
+      3,
+      "Đếm số cạnh.",
+      "Tam giác có 3 cạnh."
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Hình tam giác có mấy đỉnh?",
+      3,
+      "Đếm số đỉnh.",
+      "Tam giác có 3 đỉnh."
+    );
+  }
+},
+
+{
+  name: "Bài 8: Độ dài",
+  theory: "So sánh và đo độ dài bằng cm.",
+
+  mcq() {
+    const a = rand(10,50);
+    const b = rand(10,50);
+
+    return createMcq(
+      `Đoạn thẳng nào dài hơn (${a}cm và ${b}cm)?`,
+      Math.max(a,b),
+      "So sánh số đo.",
+      `Đoạn dài hơn là ${Math.max(a,b)}cm`
+    );
+  },
+
+  essay() {
+    const a = rand(10,40);
+    const b = rand(10,40);
+
+    return createEssay(
+      `Một đoạn dài ${a}cm, đoạn kia dài ${b}cm. Tổng độ dài là bao nhiêu cm?`,
+      a+b,
+      "Cộng hai độ dài.",
+      `${a}+${b}=${a+b}cm`
+    );
+  }
+}
+],
+3: [
+{
+  name: "Bài 1: Ôn tập các số đến 1000",
+  theory: "Đọc, viết và so sánh các số trong phạm vi 1000.",
+
+  mcq() {
+    const a = rand(100,999);
+    const b = rand(100,999);
+
+    return createMcq(
+      `Số lớn hơn là? (${a} và ${b})`,
+      Math.max(a,b),
+      "So sánh hàng trăm, hàng chục, hàng đơn vị.",
+      `Số lớn hơn là ${Math.max(a,b)}`
+    );
+  },
+
+  essay() {
+    const n = rand(100,999);
+
+    return createEssay(
+      `Viết số liền sau của ${n}`,
+      n+1,
+      "Cộng thêm 1.",
+      `${n}+1=${n+1}`
+    );
+  }
+},
+
+{
+  name: "Bài 2: Cộng các số có ba chữ số",
+  theory: "Đặt tính rồi thực hiện phép cộng.",
+
+  mcq() {
+    const a = rand(100,500);
+    const b = rand(100,500);
+
+    return createMcq(
+      `Tính ${a}+${b}`,
+      a+b,
+      "Cộng theo từng hàng.",
+      `${a}+${b}=${a+b}`
+    );
+  },
+
+  essay() {
+    const a = rand(200,600);
+    const b = rand(100,300);
+
+    return createEssay(
+      `Một thư viện có ${a} cuốn sách, nhập thêm ${b} cuốn. Có tất cả bao nhiêu cuốn?`,
+      a+b,
+      "Thực hiện phép cộng.",
+      `${a}+${b}=${a+b}`
+    );
+  }
+},
+
+{
+  name: "Bài 3: Trừ các số có ba chữ số",
+  theory: "Đặt tính rồi thực hiện phép trừ.",
+
+  mcq() {
+    const a = rand(300,999);
+    const b = rand(100,a-1);
+
+    return createMcq(
+      `Tính ${a}-${b}`,
+      a-b,
+      "Trừ theo từng hàng.",
+      `${a}-${b}=${a-b}`
+    );
+  },
+
+  essay() {
+    const a = rand(500,900);
+    const b = rand(100,400);
+
+    return createEssay(
+      `Có ${a} học sinh, nghỉ ${b} học sinh. Còn lại bao nhiêu học sinh?`,
+      a-b,
+      "Dùng phép trừ.",
+      `${a}-${b}=${a-b}`
+    );
+  }
+},
+
+{
+  name: "Bài 4: Bảng nhân",
+  theory: "Ôn tập các bảng nhân từ 2 đến 9.",
+
+  mcq() {
+    const a = rand(2,9);
+    const b = rand(1,10);
+
+    return createMcq(
+      `${a} × ${b} = ?`,
+      a*b,
+      "Áp dụng bảng nhân.",
+      `${a}×${b}=${a*b}`
+    );
+  },
+
+  essay() {
+    const a = rand(2,9);
+    const b = rand(1,10);
+
+    return createEssay(
+      `Tính ${a} × ${b}`,
+      a*b,
+      "Nhân hai số.",
+      `${a}×${b}=${a*b}`
+    );
+  }
+},
+
+{
+  name: "Bài 5: Bảng chia",
+  theory: "Ôn tập các bảng chia từ 2 đến 9.",
+
+  mcq() {
+    const b = rand(2,9);
+    const a = b * rand(1,10);
+
+    return createMcq(
+      `${a} : ${b} = ?`,
+      a/b,
+      "Dựa vào bảng chia.",
+      `${a}:${b}=${a/b}`
+    );
+  },
+
+  essay() {
+    const b = rand(2,9);
+    const a = b * rand(2,10);
+
+    return createEssay(
+      `Tính ${a} : ${b}`,
+      a/b,
+      "Thực hiện phép chia.",
+      `${a}:${b}=${a/b}`
+    );
+  }
+},
+
+{
+  name: "Bài 6: Chu vi hình chữ nhật",
+  theory: "Chu vi = (dài + rộng) × 2.",
+
+  mcq() {
+    const d = rand(5,20);
+    const r = rand(2,10);
+
+    return createMcq(
+      `Hình chữ nhật dài ${d}cm, rộng ${r}cm. Chu vi là?`,
+      (d+r)*2,
+      "Áp dụng công thức chu vi.",
+      `(${d}+${r})×2=${(d+r)*2}`
+    );
+  },
+
+  essay() {
+    const d = rand(10,20);
+    const r = rand(5,10);
+
+    return createEssay(
+      `Tính chu vi hình chữ nhật dài ${d}m, rộng ${r}m.`,
+      (d+r)*2,
+      "Lấy (dài+rộng)×2.",
+      `(${d}+${r})×2=${(d+r)*2}`
+    );
+  }
+},
+
+{
+  name: "Bài 7: Diện tích hình chữ nhật",
+  theory: "Diện tích = chiều dài × chiều rộng.",
+
+  mcq() {
+    const d = rand(5,15);
+    const r = rand(2,10);
+
+    return createMcq(
+      `Diện tích hình chữ nhật dài ${d}cm rộng ${r}cm là?`,
+      d*r,
+      "Dài nhân rộng.",
+      `${d}×${r}=${d*r}`
+    );
+  },
+
+  essay() {
+    const d = rand(8,16);
+    const r = rand(4,10);
+
+    return createEssay(
+      `Tính diện tích hình chữ nhật dài ${d}m rộng ${r}m.`,
+      d*r,
+      "Lấy dài × rộng.",
+      `${d}×${r}=${d*r}`
+    );
+  }
+},
+
+{
+  name: "Bài 8: Giá trị biểu thức",
+  theory: "Nhân chia trước, cộng trừ sau.",
+
+  mcq() {
+    const a = rand(2,9);
+    const b = rand(2,9);
+    const c = rand(10,50);
+
+    return createMcq(
+      `${a}×${b}+${c}=?`,
+      a*b+c,
+      "Làm phép nhân trước.",
+      `${a*b}+${c}=${a*b+c}`
+    );
+  },
+
+  essay() {
+    const a = rand(2,8);
+    const b = rand(2,8);
+    const c = rand(5,20);
+
+    return createEssay(
+      `Tính ${a}×${b}+${c}`,
+      a*b+c,
+      "Nhân trước cộng sau.",
+      `${a*b}+${c}=${a*b+c}`
+    );
+  }
+}
+],        
+4: [
+{
+  name: "Bài 1: Ôn tập số tự nhiên",
+  theory: "Đọc, viết và so sánh các số tự nhiên.",
+
+  mcq() {
+    const a = rand(1000,99999);
+    const b = rand(1000,99999);
+
+    return createMcq(
+      `Số lớn hơn là? (${a} và ${b})`,
+      Math.max(a,b),
+      "So sánh từ hàng lớn nhất.",
+      `Số lớn hơn là ${Math.max(a,b)}`
+    );
+  },
+
+  essay() {
+    const n = rand(1000,99999);
+
+    return createEssay(
+      `Viết số liền trước của ${n}`,
+      n-1,
+      "Lùi lại 1 đơn vị.",
+      `${n}-1=${n-1}`
+    );
+  }
+},
+
+{
+  name: "Bài 2: Cộng số tự nhiên",
+  theory: "Thực hiện phép cộng theo cột dọc.",
+
+  mcq() {
+    const a = rand(1000,5000);
+    const b = rand(1000,5000);
+
+    return createMcq(
+      `${a}+${b}=?`,
+      a+b,
+      "Cộng theo từng hàng.",
+      `${a}+${b}=${a+b}`
+    );
+  },
+
+  essay() {
+    const a = rand(2000,8000);
+    const b = rand(1000,3000);
+
+    return createEssay(
+      `Một trường có ${a} học sinh, tuyển thêm ${b} học sinh. Có tất cả bao nhiêu học sinh?`,
+      a+b,
+      "Dùng phép cộng.",
+      `${a}+${b}=${a+b}`
+    );
+  }
+},
+
+{
+  name: "Bài 3: Trừ số tự nhiên",
+  theory: "Thực hiện phép trừ theo cột dọc.",
+
+  mcq() {
+    const a = rand(5000,9999);
+    const b = rand(1000,4000);
+
+    return createMcq(
+      `${a}-${b}=?`,
+      a-b,
+      "Trừ theo từng hàng.",
+      `${a}-${b}=${a-b}`
+    );
+  },
+
+  essay() {
+    const a = rand(6000,9000);
+    const b = rand(1000,5000);
+
+    return createEssay(
+      `Có ${a}kg gạo, bán ${b}kg. Còn lại bao nhiêu kg?`,
+      a-b,
+      "Dùng phép trừ.",
+      `${a}-${b}=${a-b}`
+    );
+  }
+},
+
+{
+  name: "Bài 4: Phép nhân",
+  theory: "Nhân số có nhiều chữ số.",
+
+  mcq() {
+    const a = rand(10,99);
+    const b = rand(2,9);
+
+    return createMcq(
+      `${a}×${b}=?`,
+      a*b,
+      "Thực hiện phép nhân.",
+      `${a}×${b}=${a*b}`
+    );
+  },
+
+  essay() {
+    const a = rand(20,99);
+    const b = rand(2,9);
+
+    return createEssay(
+      `Tính ${a}×${b}`,
+      a*b,
+      "Áp dụng phép nhân.",
+      `${a}×${b}=${a*b}`
+    );
+  }
+},
+
+{
+  name: "Bài 5: Phép chia",
+  theory: "Chia số tự nhiên.",
+
+  mcq() {
+    const b = rand(2,9);
+    const a = b * rand(10,50);
+
+    return createMcq(
+      `${a}:${b}=?`,
+      a/b,
+      "Thực hiện phép chia.",
+      `${a}:${b}=${a/b}`
+    );
+  },
+
+  essay() {
+    const b = rand(2,9);
+    const a = b * rand(20,40);
+
+    return createEssay(
+      `Tính ${a}:${b}`,
+      a/b,
+      "Lấy số bị chia chia cho số chia.",
+      `${a}:${b}=${a/b}`
+    );
+  }
+},
+
+{
+  name: "Bài 6: Phân số",
+  theory: "Nhận biết tử số và mẫu số.",
+
+  mcq() {
+    const m = rand(2,10);
+    const t = rand(1,m-1);
+
+    return createMcq(
+      `Mẫu số của ${t}/${m} là?`,
+      m,
+      "Mẫu số ở dưới.",
+      `Mẫu số là ${m}`
+    );
+  },
+
+  essay() {
+    const m = rand(2,10);
+    const t = rand(1,m-1);
+
+    return createEssay(
+      `Tử số của ${t}/${m} là?`,
+      t,
+      "Tử số nằm trên.",
+      `Tử số là ${t}`
+    );
+  }
+},
+
+{
+  name: "Bài 7: Số trung bình cộng",
+  theory: "Tổng các số chia cho số lượng số hạng.",
+
+  mcq() {
+    const a = rand(10,30);
+    const b = rand(10,30);
+    const c = rand(10,30);
+
+    return createMcq(
+      `Trung bình cộng của ${a}, ${b}, ${c} là?`,
+      (a+b+c)/3,
+      "Cộng ba số rồi chia 3.",
+      `(${a}+${b}+${c})/3=${(a+b+c)/3}`
+    );
+  },
+
+  essay() {
+    const a = 15;
+    const b = 21;
+    const c = 30;
+
+    return createEssay(
+      `Tìm số trung bình cộng của ${a}, ${b}, ${c}`,
+      22,
+      "Cộng lại rồi chia 3.",
+      `(15+21+30)/3=22`
+    );
+  }
+},
+
+{
+  name: "Bài 8: Chu vi hình chữ nhật",
+  theory: "Chu vi = (dài + rộng) × 2.",
+
+  mcq() {
+    const d = rand(5,20);
+    const r = rand(2,10);
+
+    return createMcq(
+      `Hình chữ nhật dài ${d}cm rộng ${r}cm. Chu vi là?`,
+      (d+r)*2,
+      "Áp dụng công thức.",
+      `(${d}+${r})×2=${(d+r)*2}`
+    );
+  },
+
+  essay() {
+    const d = rand(10,20);
+    const r = rand(5,10);
+
+    return createEssay(
+      `Tính chu vi hình chữ nhật dài ${d}m, rộng ${r}m`,
+      (d+r)*2,
+      "Lấy (dài+rộng)×2.",
+      `(${d}+${r})×2=${(d+r)*2}`
+    );
+  }
+}
+],        
+5: [
+{
+  name: "Bài 1: Ôn tập số tự nhiên",
+  theory: "Đọc, viết, so sánh số tự nhiên.",
+
+  mcq() {
+    const a = rand(1000,99999);
+    const b = rand(1000,99999);
+
+    return createMcq(
+      `Số lớn hơn là? (${a} và ${b})`,
+      Math.max(a,b),
+      "So sánh từ hàng lớn nhất.",
+      `Số lớn hơn là ${Math.max(a,b)}`
+    );
+  },
+
+  essay() {
+    const n = rand(1000,99999);
+
+    return createEssay(
+      `Viết số liền sau của ${n}`,
+      n+1,
+      "Cộng 1.",
+      `${n}+1=${n+1}`
+    );
+  }
+},
+
+{
+  name: "Bài 2: Phân số",
+  theory: "Phân số gồm tử số và mẫu số.",
+
+  mcq() {
+    const m = rand(2,10);
+    const t = rand(1,m-1);
+
+    return createMcq(
+      `Trong phân số ${t}/${m}, tử số là?`,
+      t,
+      "Tử số ở trên.",
+      `Tử số là ${t}`
+    );
+  },
+
+  essay() {
+    const m = rand(2,10);
+    const t = rand(1,m-1);
+
+    return createEssay(
+      `Trong phân số ${t}/${m}, mẫu số là?`,
+      m,
+      "Mẫu số ở dưới.",
+      `Mẫu số là ${m}`
+    );
+  }
+},
+
+{
+  name: "Bài 3: Cộng phân số cùng mẫu",
+  theory: "Giữ nguyên mẫu số và cộng các tử số.",
+
+  mcq() {
+    const m = rand(3,9);
+    const a = rand(1,m-1);
+    const b = rand(1,m-a);
+
+    return createMcq(
+      `${a}/${m} + ${b}/${m} = ?`,
+      `${a+b}/${m}`,
+      "Cộng các tử số.",
+      `${a+b}/${m}`
+    );
+  },
+
+  essay() {
+    const m = rand(4,10);
+    const a = rand(1,m-1);
+    const b = rand(1,m-a);
+
+    return createEssay(
+      `Tính ${a}/${m} + ${b}/${m}`,
+      `${a+b}/${m}`,
+      "Giữ nguyên mẫu.",
+      `${a+b}/${m}`
+    );
+  }
+},
+
+{
+  name: "Bài 4: Số thập phân",
+  theory: "Đọc và viết số thập phân.",
+
+  mcq() {
+    const a = rand(1,9);
+    const b = rand(1,9);
+
+    return createMcq(
+      `Số thập phân nào bằng ${a} phần mười và ${b} phần trăm?`,
+      `${a}.${b}`,
+      "Viết theo phần nguyên và phần thập phân.",
+      `${a}.${b}`
+    );
+  },
+
+  essay() {
+    const a = rand(1,9);
+    const b = rand(1,9);
+
+    return createEssay(
+      `Viết số thập phân gồm ${a} đơn vị và ${b} phần mười.`,
+      `${a}.${b}`,
+      "Viết dạng số thập phân.",
+      `${a}.${b}`
+    );
+  }
+},
+
+{
+  name: "Bài 5: Tỉ số phần trăm",
+  theory: "p% = p/100.",
+
+  mcq() {
+    const p = [10,20,25,50][rand(0,3)];
+    const n = rand(2,10)*10;
+
+    return createMcq(
+      `${p}% của ${n} là?`,
+      n*p/100,
+      "Nhân rồi chia 100.",
+      `${n}×${p}/100=${n*p/100}`
+    );
+  },
+
+  essay() {
+    const p = [10,20,25,50][rand(0,3)];
+    const n = rand(20,100);
+
+    return createEssay(
+      `Tính ${p}% của ${n}`,
+      n*p/100,
+      "Nhân với phần trăm rồi chia 100.",
+      `${n}×${p}/100=${n*p/100}`
+    );
+  }
+},
+
+{
+  name: "Bài 6: Diện tích hình tam giác",
+  theory: "S = đáy × chiều cao : 2.",
+
+  mcq() {
+    const d = rand(4,20);
+    const h = rand(2,12);
+
+    return createMcq(
+      `Tam giác có đáy ${d}cm, cao ${h}cm. Diện tích là?`,
+      d*h/2,
+      "Đáy nhân chiều cao rồi chia 2.",
+      `${d}×${h}/2=${d*h/2}`
+    );
+  },
+
+  essay() {
+    const d = rand(6,20);
+    const h = rand(4,10);
+
+    return createEssay(
+      `Tính diện tích tam giác đáy ${d}m, cao ${h}m.`,
+      d*h/2,
+      "Áp dụng công thức.",
+      `${d}×${h}/2=${d*h/2}`
+    );
+  }
+},
+
+{
+  name: "Bài 7: Hình thang",
+  theory: "Diện tích hình thang bằng tổng hai đáy nhân chiều cao rồi chia 2.",
+
+  mcq() {
+    const a = rand(5,15);
+    const b = rand(5,15);
+    const h = rand(2,10);
+
+    return createMcq(
+      `Hình thang có đáy ${a}cm và ${b}cm, cao ${h}cm. Diện tích?`,
+      (a+b)*h/2,
+      "Lấy tổng hai đáy nhân chiều cao rồi chia 2.",
+      `(${a}+${b})×${h}/2=${(a+b)*h/2}`
+    );
+  },
+
+  essay() {
+    const a = rand(6,20);
+    const b = rand(5,18);
+    const h = rand(2,12);
+
+    return createEssay(
+      `Tính diện tích hình thang có hai đáy ${a}m và ${b}m, cao ${h}m.`,
+      (a+b)*h/2,
+      "Áp dụng công thức diện tích hình thang.",
+      `(${a}+${b})×${h}/2=${(a+b)*h/2}`
+    );
+  }
+},
+
+{
+  name: "Bài 8: Vận tốc - Quãng đường - Thời gian",
+  theory: "s=v×t ; v=s:t ; t=s:v",
+
+  mcq() {
+    const v = rand(40,70);
+    const t = rand(2,5);
+
+    return createMcq(
+      `Xe đi ${t} giờ với vận tốc ${v} km/h. Quãng đường là?`,
+      v*t,
+      "s=v×t",
+      `${v}×${t}=${v*t}`
+    );
+  },
+
+  essay() {
+    const v = rand(40,80);
+    const t = rand(2,6);
+
+    return createEssay(
+      `Một ô tô đi ${t} giờ với vận tốc ${v} km/h. Tính quãng đường.`,
+      v*t,
+      "Áp dụng s=v×t.",
+      `${v}×${t}=${v*t}`
+    );
+  }
+}
+],
+      },
+      c2: {
+        6: [
+{
+  name: "Bài 1: Tập hợp số tự nhiên",
+  theory: "Ôn tập số tự nhiên và thứ tự trong tập hợp số tự nhiên.",
+
+  mcq() {
+    const a = rand(100,999);
+    const b = rand(100,999);
+
+    return createMcq(
+      `Số lớn hơn là? (${a} và ${b})`,
+      Math.max(a,b),
+      "So sánh hàng trăm trước.",
+      `Số lớn hơn là ${Math.max(a,b)}`
+    );
+  },
+
+  essay() {
+    const n = rand(100,999);
+
+    return createEssay(
+      `Viết số liền sau của ${n}`,
+      n+1,
+      "Cộng 1.",
+      `${n}+1=${n+1}`
+    );
+  }
+},
+
+{
+  name: "Bài 2: Phép cộng số nguyên",
+  theory: "Cộng các số nguyên cùng dấu và khác dấu.",
+
+  mcq() {
+    const a = -rand(1,20);
+    const b = rand(1,20);
+
+    return createMcq(
+      `(${a})+${b}=?`,
+      a+b,
+      "Thực hiện phép cộng số nguyên.",
+      `${a}+${b}=${a+b}`
+    );
+  },
+
+  essay() {
+    const a = -rand(5,30);
+    const b = rand(5,30);
+
+    return createEssay(
+      `Tính (${a})+${b}`,
+      a+b,
+      "Cộng hai số nguyên.",
+      `${a}+${b}=${a+b}`
+    );
+  }
+},
+
+{
+  name: "Bài 3: Phép trừ số nguyên",
+  theory: "a-b=a+(-b).",
+
+  mcq() {
+    const a = rand(-20,20);
+    const b = rand(-20,20);
+
+    return createMcq(
+      `${a}-(${b})=?`,
+      a-b,
+      "Đổi thành phép cộng.",
+      `${a}-(${b})=${a-b}`
+    );
+  },
+
+  essay() {
+    const a = rand(-30,30);
+    const b = rand(-20,20);
+
+    return createEssay(
+      `Tính ${a}-(${b})`,
+      a-b,
+      "Đổi phép trừ thành cộng.",
+      `${a}-(${b})=${a-b}`
+    );
+  }
+},
+
+{
+  name: "Bài 4: Phân số",
+  theory: "Nhận biết và so sánh phân số.",
+
+  mcq() {
+    const m = rand(2,10);
+    const t = rand(1,m-1);
+
+    return createMcq(
+      `Mẫu số của ${t}/${m} là?`,
+      m,
+      "Mẫu số nằm dưới.",
+      `Đáp án ${m}`
+    );
+  },
+
+  essay() {
+    const m = rand(2,10);
+    const t = rand(1,m-1);
+
+    return createEssay(
+      `Tử số của ${t}/${m} là?`,
+      t,
+      "Tử số nằm trên.",
+      `Đáp án ${t}`
+    );
+  }
+},
+
+{
+  name: "Bài 5: Phép nhân phân số",
+  theory: "Nhân tử với tử, mẫu với mẫu.",
+
+  mcq() {
+    const a = rand(1,4);
+    const b = rand(2,5);
+    const c = rand(1,4);
+    const d = rand(2,5);
+
+    return createMcq(
+      `${a}/${b} × ${c}/${d} = ?`,
+      frac(a*c,b*d),
+      "Nhân tử với tử, mẫu với mẫu.",
+      frac(a*c,b*d)
+    );
+  },
+
+  essay() {
+    const a = 2;
+    const b = 3;
+    const c = 1;
+    const d = 4;
+
+    return createEssay(
+      `${a}/${b} × ${c}/${d}`,
+      frac(a*c,b*d),
+      "Nhân hai phân số.",
+      frac(a*c,b*d)
+    );
+  }
+},
+
+{
+  name: "Bài 6: Ước chung lớn nhất",
+  theory: "ƯCLN là số lớn nhất cùng chia hết cho hai số.",
+
+  mcq() {
+    const a = 24;
+    const b = 36;
+
+    return createMcq(
+      `ƯCLN(${a},${b})=?`,
+      12,
+      "Liệt kê các ước chung.",
+      "ƯCLN = 12"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      `Tìm ƯCLN của 18 và 30`,
+      6,
+      "Tìm ước chung lớn nhất.",
+      "ƯCLN(18,30)=6"
+    );
+  }
+},
+
+{
+  name: "Bài 7: Bội chung nhỏ nhất",
+  theory: "BCNN là bội chung nhỏ nhất của hai số.",
+
+  mcq() {
+    return createMcq(
+      `BCNN(4,6)=?`,
+      12,
+      "Tìm bội chung nhỏ nhất.",
+      "BCNN=12"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      `BCNN(6,8)=?`,
+      24,
+      "Liệt kê các bội chung.",
+      "BCNN=24"
+    );
+  }
+},
+
+{
+  name: "Bài 8: Hình chữ nhật",
+  theory: "Chu vi và diện tích hình chữ nhật.",
+
+  mcq() {
+    const d = rand(5,20);
+    const r = rand(2,10);
+
+    return createMcq(
+      `Diện tích hình chữ nhật dài ${d}cm rộng ${r}cm là?`,
+      d*r,
+      "Dài × rộng.",
+      `${d}×${r}=${d*r}`
+    );
+  },
+
+  essay() {
+    const d = rand(10,20);
+    const r = rand(5,10);
+
+    return createEssay(
+      `Tính chu vi hình chữ nhật dài ${d}m rộng ${r}m`,
+      (d+r)*2,
+      "Áp dụng công thức chu vi.",
+      `(${d}+${r})×2=${(d+r)*2}`
+    );
+  }
+}
+],        
+7: [
+{
+  name: "Bài 1: Số hữu tỉ",
+  theory: "Mọi phân số đều biểu diễn một số hữu tỉ.",
+
+  mcq() {
+    return createMcq(
+      "Số nào là số hữu tỉ?",
+      "1/2",
+      "Phân số là số hữu tỉ.",
+      "1/2 là số hữu tỉ."
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Viết một phân số bằng 1/2",
+      "2/4",
+      "Nhân cả tử và mẫu với cùng một số.",
+      "2/4 = 1/2"
+    );
+  }
+},
+
+{
+  name: "Bài 2: Cộng số hữu tỉ",
+  theory: "Quy đồng mẫu số rồi cộng.",
+
+  mcq() {
+    return createMcq(
+      "1/2 + 1/2 = ?",
+      "1",
+      "Cộng hai phân số.",
+      "1/2 + 1/2 = 1"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tính 1/4 + 2/4",
+      "3/4",
+      "Giữ nguyên mẫu số.",
+      "1/4 + 2/4 = 3/4"
+    );
+  }
+},
+
+{
+  name: "Bài 3: Tỉ lệ thức",
+  theory: "Nếu a/b = c/d thì a.d = b.c.",
+
+  mcq() {
+    const k = rand(2,5);
+
+    return createMcq(
+      `2/3 = ${2*k}/x. Tìm x`,
+      3*k,
+      "Dùng tính chất nhân chéo.",
+      `x = ${3*k}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tìm x: 3/5 = 12/x",
+      20,
+      "Nhân chéo.",
+      "3x = 60 ⇒ x = 20"
+    );
+  }
+},
+
+{
+  name: "Bài 4: Đại lượng tỉ lệ thuận",
+  theory: "Khi một đại lượng tăng thì đại lượng kia cũng tăng theo cùng tỉ lệ.",
+
+  mcq() {
+    return createMcq(
+      "5kg gạo giá 100 nghìn. 10kg giá bao nhiêu nghìn?",
+      200,
+      "Tăng gấp đôi.",
+      "200 nghìn"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "4 quyển vở giá 20 nghìn. 8 quyển giá bao nhiêu nghìn?",
+      40,
+      "Gấp đôi số lượng.",
+      "40 nghìn"
+    );
+  }
+},
+
+{
+  name: "Bài 5: Biểu thức đại số",
+  theory: "Biểu thức chứa chữ và số.",
+
+  mcq() {
+    const x = rand(1,10);
+
+    return createMcq(
+      `Giá trị của x+5 khi x=${x}`,
+      x+5,
+      "Thay giá trị vào biểu thức.",
+      `${x}+5=${x+5}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tính 2x+3 khi x=4",
+      11,
+      "Thay x=4.",
+      "2×4+3=11"
+    );
+  }
+},
+
+{
+  name: "Bài 6: Tam giác",
+  theory: "Tổng ba góc trong tam giác bằng 180°.",
+
+  mcq() {
+    const a = 50;
+    const b = 60;
+
+    return createMcq(
+      "Tam giác có hai góc 50° và 60°. Góc còn lại là?",
+      70,
+      "Tổng ba góc bằng 180°.",
+      "180-50-60=70"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tam giác có hai góc 80° và 40°. Tính góc còn lại.",
+      60,
+      "180-80-40.",
+      "60°"
+    );
+  }
+},
+
+{
+  name: "Bài 7: Biểu đồ hình quạt tròn",
+  theory: "Góc ở tâm = phần trăm × 360°.",
+
+  mcq() {
+    return createMcq(
+      "25% ứng với góc bao nhiêu độ?",
+      90,
+      "25% của 360°.",
+      "90°"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "50% hình tròn ứng với góc bao nhiêu độ?",
+      180,
+      "0,5 × 360.",
+      "180°"
+    );
+  }
+},
+
+{
+  name: "Bài 8: Thống kê",
+  theory: "Tính số trung bình cộng của dữ liệu.",
+
+  mcq() {
+    return createMcq(
+      "Trung bình cộng của 2, 4, 6 là?",
+      4,
+      "(2+4+6):3",
+      "4"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tìm trung bình cộng của 5, 7, 9",
+      7,
+      "(5+7+9):3",
+      "7"
+    );
+  }
+}
+],
+8: [
+{
+  name: "Bài 1: Đơn thức",
+  theory: "Đơn thức là tích của một số với các biến có số mũ nguyên không âm.",
+
+  mcq() {
+    return createMcq(
+      "Đâu là đơn thức?",
+      "3x",
+      "Chỉ gồm tích các số và biến.",
+      "3x là đơn thức."
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Cho đơn thức 5x. Hệ số là gì?",
+      5,
+      "Hệ số là phần số.",
+      "Hệ số là 5."
+    );
+  }
+},
+
+{
+  name: "Bài 2: Đa thức",
+  theory: "Đa thức là tổng các đơn thức.",
+
+  mcq() {
+    return createMcq(
+      "Đâu là đa thức?",
+      "x+2",
+      "Đa thức là tổng các đơn thức.",
+      "x+2 là đa thức."
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Đa thức x+3 có mấy hạng tử?",
+      2,
+      "Đếm số hạng tử.",
+      "Có 2 hạng tử."
+    );
+  }
+},
+
+{
+  name: "Bài 3: Hằng đẳng thức đáng nhớ",
+  theory: "(a+b)² = a² + 2ab + b²",
+
+  mcq() {
+    const a = rand(2,8);
+    const b = rand(2,8);
+
+    return createMcq(
+      `(${a}+${b})²=?`,
+      (a+b)*(a+b),
+      "Áp dụng hằng đẳng thức.",
+      `(${a}+${b})²=${(a+b)*(a+b)}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tính (3+2)²",
+      25,
+      "Có thể khai triển hoặc tính trực tiếp.",
+      "(3+2)²=25"
+    );
+  }
+},
+
+{
+  name: "Bài 4: Hiệu hai bình phương",
+  theory: "a²-b²=(a-b)(a+b)",
+
+  mcq() {
+    const a = rand(10,20);
+    const b = rand(2,9);
+
+    return createMcq(
+      `${a}²-${b}²=?`,
+      a*a-b*b,
+      "Dùng hiệu hai bình phương.",
+      `${a*a-b*b}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tính 15²-5²",
+      200,
+      "Áp dụng hiệu hai bình phương.",
+      "(15-5)(15+5)=200"
+    );
+  }
+},
+
+{
+  name: "Bài 5: Phân thức đại số",
+  theory: "Phân thức có dạng A/B với B≠0.",
+
+  mcq() {
+    return createMcq(
+      "Điều kiện của x trong 1/x là?",
+      "x≠0",
+      "Mẫu phải khác 0.",
+      "x≠0"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Trong 3/x thì x được bằng 0 không?",
+      "không",
+      "Mẫu số không được bằng 0.",
+      "Không."
+    );
+  }
+},
+
+{
+  name: "Bài 6: Phương trình bậc nhất một ẩn",
+  theory: "ax+b=0",
+
+  mcq() {
+    const x = rand(1,10);
+    const a = rand(2,6);
+    const b = rand(1,20);
+
+    return createMcq(
+      `${a}x+${b}=${a*x+b}. Tìm x`,
+      x,
+      "Chuyển vế rồi chia.",
+      `x=${x}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Giải phương trình 2x+4=10",
+      3,
+      "Chuyển vế.",
+      "2x=6 ⇒ x=3"
+    );
+  }
+},
+
+{
+  name: "Bài 7: Hình bình hành",
+  theory: "Diện tích bằng đáy nhân chiều cao.",
+
+  mcq() {
+    const d = rand(5,15);
+    const h = rand(2,10);
+
+    return createMcq(
+      `Diện tích hình bình hành đáy ${d}cm, cao ${h}cm`,
+      d*h,
+      "Đáy × chiều cao.",
+      `${d*h}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tính diện tích hình bình hành đáy 8m cao 6m",
+      48,
+      "8×6",
+      "48m²"
+    );
+  }
+},
+
+{
+  name: "Bài 8: Hình chữ nhật và hình vuông",
+  theory: "Ôn tập công thức chu vi và diện tích.",
+
+  mcq() {
+    const a = rand(3,10);
+
+    return createMcq(
+      `Diện tích hình vuông cạnh ${a}cm`,
+      a*a,
+      "Cạnh × cạnh.",
+      `${a*a}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Chu vi hình vuông cạnh 7cm",
+      28,
+      "4×7",
+      "28cm"
+    );
+  }
+}
+],
+9: [
+{
+  name: "Bài 1: Căn bậc hai",
+  theory: "Nếu a² = b thì a là căn bậc hai của b.",
+
+  mcq() {
+    const a = rand(2,10);
+
+    return createMcq(
+      `√${a*a} = ?`,
+      a,
+      "Tìm số bình phương bằng số trong căn.",
+      `√${a*a} = ${a}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tính √81",
+      9,
+      "9×9=81",
+      "√81=9"
+    );
+  }
+},
+
+{
+  name: "Bài 2: Căn thức bậc hai",
+  theory: "Rút gọn các biểu thức chứa căn.",
+
+  mcq() {
+    return createMcq(
+      "√49 = ?",
+      7,
+      "7×7=49",
+      "7"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "√64 = ?",
+      8,
+      "8×8=64",
+      "8"
+    );
+  }
+},
+
+{
+  name: "Bài 3: Hàm số bậc nhất",
+  theory: "Hàm số dạng y=ax+b.",
+
+  mcq() {
+    const x = rand(1,5);
+
+    return createMcq(
+      `y=2x+1 với x=${x}. Tính y`,
+      2*x+1,
+      "Thay x vào công thức.",
+      `y=${2*x+1}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Cho y=3x+2. Tính y khi x=4",
+      14,
+      "Thay x=4.",
+      "3×4+2=14"
+    );
+  }
+},
+
+{
+  name: "Bài 4: Phương trình bậc nhất",
+  theory: "Giải phương trình dạng ax+b=0.",
+
+  mcq() {
+    const x = rand(1,10);
+
+    return createMcq(
+      `2x+4=${2*x+4}. Tìm x`,
+      x,
+      "Chuyển vế rồi chia.",
+      `x=${x}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Giải: 3x+6=15",
+      3,
+      "3x=9",
+      "x=3"
+    );
+  }
+},
+
+{
+  name: "Bài 5: Hệ thức lượng trong tam giác vuông",
+  theory: "Áp dụng định lý Pitago.",
+
+  mcq() {
+    return createMcq(
+      "Tam giác vuông có cạnh góc vuông 3 và 4. Cạnh huyền là?",
+      5,
+      "3²+4²=5²",
+      "5"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tam giác vuông có hai cạnh góc vuông 5 và 12. Tính cạnh huyền.",
+      13,
+      "5²+12²=13²",
+      "13"
+    );
+  }
+},
+
+{
+  name: "Bài 6: Đường tròn",
+  theory: "Bán kính bằng một nửa đường kính.",
+
+  mcq() {
+    const d = rand(10,20);
+
+    return createMcq(
+      `Đường kính ${d}cm. Bán kính là?`,
+      d/2,
+      "Lấy đường kính chia 2.",
+      `${d}/2=${d/2}`
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Đường kính 18cm. Tính bán kính.",
+      9,
+      "18 chia 2.",
+      "9cm"
+    );
+  }
+},
+
+{
+  name: "Bài 7: Góc nội tiếp",
+  theory: "Góc nội tiếp bằng nửa số đo cung bị chắn.",
+
+  mcq() {
+    const arc = 120;
+
+    return createMcq(
+      `Góc nội tiếp chắn cung ${arc}° bằng?`,
+      60,
+      "Chia đôi số đo cung.",
+      "60°"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Góc nội tiếp chắn cung 80°. Tính số đo góc.",
+      40,
+      "80÷2",
+      "40°"
+    );
+  }
+},
+
+{
+  name: "Bài 8: Xác suất thực nghiệm",
+  theory: "Xác suất = số lần xuất hiện / tổng số lần thử.",
+
+  mcq() {
+    return createMcq(
+      "Tung đồng xu 20 lần được mặt ngửa 10 lần. Xác suất thực nghiệm là?",
+      "1/2",
+      "10/20.",
+      "1/2"
+    );
+  },
+
+  essay() {
+    return createEssay(
+      "Tung xúc xắc 30 lần xuất hiện số 6 được 5 lần. Xác suất thực nghiệm?",
+      "1/6",
+      "5/30.",
+      "1/6"
+    );
+      }
+}
+]
+      }
+};
+
+let state = {      
+      level: "c1",
+      grade: 1,
+      lessonIndex: 0,
+      mode: "mcq",
+      mcqs: [],
+      essays: [],
+      score: 0,
+      done: 0
+    };
+
+    function selectLevel(lvl) {
+      state.level = lvl;
+      document.getElementById("btnC1").classList.toggle("active", lvl === "c1");
+      document.getElementById("btnC2").classList.toggle("active", lvl === "c2");
+      state.grade = Number(Object.keys(DATA[lvl])[0]);
+      state.lessonIndex = 0;
+      renderGrades();
+      renderLessons();
+      buildNewSet();
+    }
+
+    function renderGrades() {
+      const box = document.getElementById("gradeTabs");
+      box.innerHTML = "";
+      Object.keys(DATA[state.level]).forEach((gStr) => {
+        const g = Number(gStr);
+        const btn = document.createElement("button");
+        btn.className = "grade-btn" + (g === state.grade ? " active" : "");
+        btn.textContent = `Lớp ${g}`;
+        btn.onclick = () => {
+          state.grade = g;
+          state.lessonIndex = 0;
+          renderGrades();
+          renderLessons();
+          buildNewSet();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderLessons() {
+      const grid = document.getElementById("lessonGrid");
+      grid.innerHTML = "";
+      DATA[state.level][state.grade].forEach((lesson, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "lesson-btn" + (idx === state.lessonIndex ? " active" : "");
+        btn.textContent = lesson.name;
+        btn.onclick = () => {
+          state.lessonIndex = idx;
+          renderLessons();
+          buildNewSet();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      document.getElementById("tabMcq").classList.toggle("active", mode === "mcq");
+      document.getElementById("tabEssay").classList.toggle("active", mode === "essay");
+      renderQuestions();
+    }
+
+    function updateHud() {
+      document.getElementById("lessonScore").textContent = state.score;
+      document.getElementById("lessonDone").textContent = state.done;
+    }
+
+    function buildNewSet() {
+      const lesson = DATA[state.level][state.grade][state.lessonIndex];
+      document.getElementById("theoryTitle").textContent = `Lớp ${state.grade} • ${lesson.name}`;
+      document.getElementById("theoryDesc").textContent = lesson.theory;
+
+      state.score = 0;
+      state.done = 0;
+      updateHud();
+
+      state.mcqs = Array.from({ length: 50 }, () => ({
+  ...lesson.mcq(),
+  answered: false,
+  chosen: null,
+  feedback: null
+}));
+
+state.essays = Array.from({ length: 20 }, () => ({
+  ...lesson.essay(),
+  answered: false,
+  userText: "",
+  feedback: null
+}));
+
+      state.essays = Array.from({ length: 5 }, () => ({
+        ...lesson.essay(),
+        answered: false,
+        userText: "",
+        feedback: null
+      }));
+
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const area = document.getElementById("questionArea");
+      area.innerHTML = "";
+      const items = state.mode === "mcq" ? state.mcqs : state.essays;
+      const tag = state.mode === "mcq" ? "Trắc nghiệm" : "Tự luận";
+
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `<span>${tag} ${idx + 1}/${items.length}</span><span>${item.answered ? "Đã chấm điểm" : "Chưa làm"}</span>`;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = item.prompt;
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+
+        card.appendChild(header);
+        card.appendChild(title);
+
+        if (item.kind === "mcq") {
+          const optGrid = document.createElement("div");
+          optGrid.className = "options-grid";
+          const labels = ["A", "B", "C", "D"];
+
+          item.options.forEach((opt, i) => {
+            const btn = document.createElement("button");
+            btn.className = "opt-btn";
+            btn.textContent = `${labels[i]}. ${opt}`;
+            btn.disabled = item.answered;
+
+            if (item.answered) {
+              if (clean(opt) === clean(item.ans)) btn.classList.add("correct");
+              else if (clean(opt) === clean(item.chosen)) btn.classList.add("wrong");
+            }
+
+            btn.onclick = () => {
+              if (item.answered) return;
+              item.answered = true;
+              item.chosen = opt;
+              state.done++;
+              if (clean(opt) === clean(item.ans)) {
+                state.score += 10;
+                item.feedback = { cls: "ok", html: `✅ <b>Đúng! (+10 điểm)</b> — ${item.sol}` };
+              } else {
+                item.feedback = { cls: "err", html: `❌ <b>Sai rồi!</b> Đáp án đúng là <b>${item.ans}</b>. Giải: ${item.sol}` };
+              }
+              updateHud();
+              renderQuestions();
+            };
+
+            optGrid.appendChild(btn);
+          });
+
+          const tipBtn = document.createElement("button");
+          tipBtn.className = "btn-action btn-hint";
+          tipBtn.style.alignSelf = "flex-start";
+          tipBtn.textContent = "💡 Gợi ý";
+          tipBtn.onclick = () => {
+            fb.className = "feedback tip";
+            fb.innerHTML = `💡 <b>Gợi ý:</b> ${item.hint}`;
+          };
+
+          card.appendChild(optGrid);
+          card.appendChild(tipBtn);
+        } else {
+          const row = document.createElement("div");
+          row.className = "essay-row";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "essay-input";
+          input.placeholder = "Nhập đáp số tự luận...";
+          input.value = item.userText;
+          input.disabled = item.answered;
+
+          const submitBtn = document.createElement("button");
+          submitBtn.className = "btn-action btn-submit";
+          submitBtn.textContent = "Chấm bài";
+          submitBtn.disabled = item.answered;
+
+          const tipBtn = document.createElement("button");
+          tipBtn.className = "btn-action btn-hint";
+          tipBtn.textContent = "💡 Gợi ý";
+
+          const handleSubmit = () => {
+            if (item.answered || !input.value.trim()) return;
+            item.answered = true;
+            item.userText = input.value;
+            state.done++;
+            if (clean(input.value) === clean(item.ans)) {
+              state.score += 20;
+              item.feedback = { cls: "ok", html: `✅ <b>Chính xác! (+20 điểm)</b><br>Lời giải: ${item.sol}` };
+            } else {
+              item.feedback = { cls: "err", html: `❌ <b>Chưa chính xác!</b> Đáp số đúng: <b>${item.ans}</b><br>Lời giải: ${item.sol}` };
+            }
+            updateHud();
+            renderQuestions();
+          };
+
+          submitBtn.onclick = handleSubmit;
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") handleSubmit();
+          });
+          tipBtn.onclick = () => {
+            fb.className = "feedback tip";
+            fb.innerHTML = `💡 <b>Gợi ý:</b> ${item.hint}`;
+          };
+
+          row.appendChild(input);
+          row.appendChild(submitBtn);
+          row.appendChild(tipBtn);
+          card.appendChild(row);
+        }
+
+        if (item.feedback) {
+          fb.className = `feedback ${item.feedback.cls}`;
+          fb.innerHTML = item.feedback.html;
+        }
+
+        card.appendChild(fb);
+        area.appendChild(card);
+      });
+    }
+
+    selectLevel("c1");
+  </script>
+</body>
+</html>
